@@ -1,0 +1,52 @@
+/* FingerGame legal pages: static, no scripts, no web fonts, no trackers. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1b1d22;
+  --muted: #5a606b;
+  --accent: #2f6fdf;
+  --rule: #dfe3ea;
+  --box: #f3f5f9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121418;
+    --fg: #e9ecf1;
+    --muted: #a3aab6;
+    --accent: #7fb0ff;
+    --rule: #2a2f38;
+    --box: #1b1f26;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 42rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+header.top {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1rem;
+  justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--rule); padding-bottom: 0.75rem;
+}
+header.top a.home { font-weight: 700; text-decoration: none; color: var(--fg); }
+nav.lang a, nav.pages a { margin-left: 0.75rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 1.5rem 0 0.25rem; }
+h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.25rem; }
+p.meta { color: var(--muted); margin-top: 0; }
+a { color: var(--accent); }
+ul { padding-left: 1.25rem; }
+li { margin: 0.25rem 0; }
+code { font-size: 0.95em; overflow-wrap: anywhere; }
+.box {
+  background: var(--box); border: 1px solid var(--rule);
+  border-radius: 8px; padding: 0.75rem 1rem; margin: 1rem 0;
+}
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid var(--rule); }
+footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 0.75rem; }
