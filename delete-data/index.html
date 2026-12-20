@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Delete your data · FingerGame</title>
-<meta name="description" content="How to delete your FingerGame data, in the app or by uninstalling it, and what is deleted and kept.">
+<meta name="description" content="How to delete your FingerGame data, in the app or by email, and what is deleted and kept.">
 <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -17,7 +17,7 @@
 <h1>Delete your FingerGame data</h1>
 <p class="meta">FingerGame by Grasp.</p>
 
-<p>FingerGame has no accounts, no sign-in and no online leaderboards, and we have no server. Your player name, scores and progress are stored only on your phone. The app collects no usage statistics and sends no crash reports; the only data that leaves the phone goes to Google for the optional ad and the “Remove ads” purchase, as described in the <a href="../privacy/index.html">privacy policy</a>.</p>
+<p>FingerGame has no accounts and no sign-up. It has worldwide scoreboards: once you have seen the scoreboards notice in the app, your player name and best scores are kept on our server (Google Firebase) under an anonymous id, and everything else stays on your phone. The app collects no usage statistics and sends no crash reports. The <a href="../privacy/index.html">privacy policy</a> has the details.</p>
 
 <h2 id="in-app">Option 1: in the app (immediate)</h2>
 <ol>
@@ -25,27 +25,33 @@
   <li>Go to <strong>Settings</strong>.</li>
   <li>Tap <strong>Delete my data</strong> and confirm.</li>
 </ol>
-<p>The deletion runs straight away on the phone. It needs no internet connection.</p>
+<p>The app first asks our server to delete your data there, then wipes the phone, so it needs an internet connection. If the server cannot be reached, nothing is deleted and you can simply try again. (Before you have seen the scoreboards notice nothing of yours is on the server, and the deletion runs on the phone alone, offline.)</p>
 
-<h2 id="uninstall">Option 2: uninstall the app</h2>
-<p>Uninstalling FingerGame removes all of its data from your phone. Android's Auto Backup is switched off for FingerGame, so no copy is kept in your Google backup and a reinstall starts empty.</p>
+<h2 id="email">Option 2: by email (if you no longer have the app)</h2>
+<p>Uninstalling FingerGame removes its data from your phone, but <strong>not</strong> from our server. If you uninstalled the app before using Delete my data, write to <a href="mailto:support@grasp.si?subject=FingerGame%20data%20deletion">support@grasp.si</a> with the subject “FingerGame data deletion”, your player name and roughly when you last played. We will delete the matching scoreboard rows and your player record and confirm within 30 days. Write to the same address to have an email you sent us deleted. We never ask for passwords or payment details.</p>
+<p>Android's Auto Backup is switched off for FingerGame, so no copy is kept in your Google backup and a reinstall starts empty.</p>
 
-<h2 id="email">Questions, or if you wrote to us</h2>
-<p>Write to <a href="mailto:support@grasp.si?subject=FingerGame%20data%20deletion">support@grasp.si</a> with the subject “FingerGame data deletion”. We hold no account, name or player id, so the only thing we can delete for you is email you sent us (for example with Settings → Send feedback); we will do so and confirm within 30 days. We never ask for passwords or payment details.</p>
-
-<h2 id="deleted">What is deleted (in the app)</h2>
+<h2 id="deleted">What is deleted</h2>
+<p>On our server:</p>
+<ul>
+  <li>Your rows on every scoreboard: all time, this week, today and the Daily Challenge.</li>
+  <li>Your player record (your player name on the server), your run records and your request counters.</li>
+  <li>Your anonymous id (the Firebase sign-in of this install).</li>
+</ul>
+<p>On your phone:</p>
 <ul>
   <li>Your player name and the random install id kept on the phone.</li>
   <li>Your personal records: all time, this week, today and the Daily Challenge, with their revive markers.</li>
   <li>Your progress: levels and XP, stats, missions, achievements, streaks and Streak Savers, unlocked cosmetics.</li>
   <li>The remove-ads flag stored on the phone (the purchase itself is kept, see below).</li>
 </ul>
-<p>The next time you play you start as a new player.</p>
+<p>The next time you play you start as a new player, with a new anonymous id.</p>
 
 <h2 id="kept">What is kept</h2>
 <ul>
-  <li><strong>Your settings on the phone</strong> (sound, music, haptics, effects, left-hand mode, motion options, whether you have seen the tutorial), so the game still feels the same.</li>
+  <li><strong>Your settings on the phone</strong> (sound, music, haptics, effects, left-hand mode, motion options, whether you have seen the tutorial and the scoreboards notice), so the game still feels the same.</li>
   <li><strong>The “Remove ads” purchase.</strong> It belongs to your Google account and Google Play keeps the record; you can restore it with Settings → Restore purchases.</li>
+  <li><strong>Technical request logs</strong> that Google keeps for our server, which carry no player name and are deleted after 30 days.</li>
   <li><strong>Data held by Google</strong> for ads and Google Play under Google's own policies. You can reset your advertising id in Android settings (Google → Ads) and manage your Google data at <a href="https://myaccount.google.com/">myaccount.google.com</a>.</li>
 </ul>
 

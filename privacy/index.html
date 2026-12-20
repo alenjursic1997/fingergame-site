@@ -15,10 +15,10 @@
 </header>
 
 <h1>Privacy policy</h1>
-<p class="meta">Effective date: 17 December 2026</p>
+<p class="meta">Effective date: 19 December 2026</p>
 
 <div class="box">
-  <p><strong>In short.</strong> FingerGame has no accounts and no sign-in, and never asks for your name, email, phone number, location, contacts or photos. Your scores, player name and progress stay on your phone: we have no server, and there are no online leaderboards. The app collects no usage statistics and sends no crash reports of its own. The only data that leaves your phone goes to Google: for the optional rewarded ad (Google AdMob, personalised only if you agree in the consent form) and for the “Remove ads” purchase (Google Play). <strong>Settings → Delete my data</strong> wipes your game data from the phone at any time.</p>
+  <p><strong>In short.</strong> FingerGame has no accounts and no sign-up, and never asks for your name, email, phone number, location, contacts or photos. It has <strong>worldwide scoreboards</strong>: your best runs appear there under your player name (a generated handle you can change), and to keep the boards fair the game sends your scores to our server with an anonymous id. The app tells you this before anything is sent. The app collects no usage statistics and sends no crash reports of its own. The optional rewarded ad (Google AdMob, personalised only if you agree in the consent form) and the “Remove ads” purchase (Google Play) also send data to Google. <strong>Settings → Delete my data</strong> deletes your scores and id from our server and wipes your game data from the phone at any time.</p>
 </div>
 
 <h2 id="who">1. Who is responsible</h2>
@@ -27,7 +27,21 @@
 
 <h2 id="data">2. What leaves your phone, and why</h2>
 
-<h3>2.1 Advertising (Google AdMob and Google User Messaging Platform)</h3>
+<h3 id="boards">2.1 Online scoreboards (Google Firebase)</h3>
+<p>FingerGame ranks runs on worldwide scoreboards: all time, this week, today and the Daily Challenge. The first time you open the menu, the app tells you about them; nothing below is sent before you tap <strong>Got it</strong>. From then on:</p>
+<ul>
+  <li><strong>An anonymous id.</strong> The app signs in to our Firebase project anonymously (Firebase Authentication). That gives this install a random user id. It is not linked to your Google account, email, phone number or advertising id, and you never see a login. The id is kept with the time it was created and last used.</li>
+  <li><strong>Your player name.</strong> A generated handle (for example “SwiftFalcon123”) that you can change on the menu. It is shown next to your scores. Do not use your real name if you do not want others to see it; names that break our rules are refused.</li>
+  <li><strong>Your runs.</strong> Before a run, our server gives the app a run ticket (a random run id, the game's seed, the mode and the time). After the run the app sends the points and the time you survived. The server checks that the score is possible for that ticket and, if it is your best, puts it on the boards with your id, player name, points, time and the date. Used run records are kept so the same ticket cannot be sent twice.</li>
+  <li><strong>Fair-play checks.</strong> With every call to our server the app sends a Firebase App Check token. It comes from Google Play Integrity, which checks that the request comes from the genuine FingerGame app installed from Google Play on a real Android device. Google processes device and app information for that check. The server also counts your requests per minute (rate limits) to stop abuse.</li>
+  <li><strong>On the phone</strong> the app keeps a cached copy of the boards it has shown, so they open offline.</li>
+</ul>
+<p>Purpose: to show worldwide scoreboards and keep them free of cheating. Legal basis: our legitimate interest in offering fair online scoreboards in the game (GDPR Art. 6(1)(f)). You can object at any time: <strong>Settings → Delete my data</strong> removes all of it from our server (section 6).</p>
+
+<h3 id="settings-download">2.2 Game settings (Firebase Remote Config)</h3>
+<p>At start, and at most once every 12 hours, the app downloads its game settings: difficulty tuning, the minimum supported app version, and switches that can turn the online scoreboards, the ad or the revive off without an update. The request carries a Firebase installation id (a random id for this install of the app) and its token, the app id and version, the language, the country and the SDK version. Nothing about your play is sent. Purpose: to tune and safely run the game. Legal basis: legitimate interest in running the game (GDPR Art. 6(1)(f)).</p>
+
+<h3 id="ads">2.3 Advertising (Google AdMob and Google User Messaging Platform)</h3>
 <p>The only ad in FingerGame is an <strong>optional rewarded video</strong>: after a normal run of at least 10 seconds you may watch one to continue that run once. It is never shown in the tutorial or the Daily Challenge, and it never plays unless you tap it. Ads are limited to content rated G (general audiences).</p>
 <ul>
   <li><strong>Consent first.</strong> When the app starts, it asks Google's User Messaging Platform (UMP) whether consent is needed where you are (for example in the EEA, the UK and Switzerland) and, if so, shows Google's consent form. The ad SDK does not start before this step. You can change your choice later in <strong>Settings → Privacy options</strong>.</li>
@@ -36,22 +50,22 @@
   <li><strong>Without your consent</strong> the ads are <strong>non-personalised</strong>: they are not based on your past behaviour. Google may still use the data above for frequency capping, aggregated reporting and fraud prevention, as described in its policies.</li>
   <li><strong>With your consent</strong> Google and its partners may personalise ads. Legal basis: your consent (GDPR Art. 6(1)(a)), which you can withdraw at any time.</li>
 </ul>
-<p>You can also reset or delete your advertising id in Android settings (Google → Ads).</p>
+<p>You can also reset or delete your advertising id in Android settings (Google → Ads). The advertising id is never sent to our server.</p>
 
-<h3>2.2 Purchase (Google Play Billing)</h3>
-<p>“Remove ads” is a one-time in-app purchase handled entirely by Google Play. We never see your card or payment details, name or email. The app receives from Google Play only the purchase status, the product id and a purchase token, which it uses on the phone to unlock the feature and to restore it on a new install; none of it is sent to us. When the app checks the purchase, the Google Play Billing Library also sends its own technical diagnostics to Google. Legal basis: performance of the contract (GDPR Art. 6(1)(b)).</p>
+<h3 id="purchase">2.4 Purchase (Google Play Billing)</h3>
+<p>“Remove ads” is a one-time in-app purchase handled entirely by Google Play. We never see your card or payment details, name or email. The app receives from Google Play only the purchase status, the product id and a purchase token, which it uses on the phone to unlock the feature and to restore it on a new install; none of it is sent to our server. When the app checks the purchase, the Google Play Billing Library also sends its own technical diagnostics to Google. Legal basis: performance of the contract (GDPR Art. 6(1)(b)).</p>
 
-<h3>2.3 If you write to us</h3>
+<h3 id="email">2.5 If you write to us</h3>
 <p><strong>Settings → Send feedback</strong> opens your own email app with a message to us that already contains the app version and the device model. Nothing is sent unless you send that email yourself. We then receive your email address, your message and those two details, and use them only to answer you. The same applies to any email you send us. Legal basis: legitimate interest in answering you (GDPR Art. 6(1)(f)).</p>
 
-<h3>2.4 Crash statistics from Google Play</h3>
+<h3 id="vitals">2.6 Crash statistics from Google Play</h3>
 <p>The app sends no crash reports itself. If you have allowed your phone to share usage and diagnostics with Google (an Android setting, not part of FingerGame), Google Play may show us statistics about FingerGame's crashes and freezes (Android vitals), with technical crash traces. These come from Google, are not linked to your name or account, and we use them only to fix crashes.</p>
 
-<h3>2.5 Stored only on your device</h3>
-<p>Your settings (sound, music, haptics, effects, left-hand mode, motion options, whether you have seen the tutorial), your <strong>player name</strong> (a generated handle you can change), a random install id, your personal records (all time, this week, today and the Daily Challenge), your progress (levels, missions, achievements, streaks, cosmetics) and the remove-ads flag are kept in the app's private storage on your phone. <strong>None of this is sent to us or to anyone else</strong>, and it is not copied to your Google backup. The Daily Challenge is the same run for every player because it is generated from the date on your phone; your result is not uploaded. The game's difficulty settings are built into the app; nothing is downloaded for them.</p>
+<h3 id="device">2.7 Stored only on your device</h3>
+<p>Your settings (sound, music, haptics, effects, left-hand mode, motion options, whether you have seen the tutorial and the scoreboards notice), a random install id, your progress (levels, missions, achievements, streaks, cosmetics), your personal records and the remove-ads flag are kept in the app's private storage on your phone. They are not copied to your Google backup. Of these, only what section 2.1 lists (your player name and your scores) is sent to our server.</p>
 
-<h3>2.6 What the app does not do</h3>
-<p>FingerGame has no usage statistics, no crash reporting service, no remote settings download and no sign-in. It requests no permission for location, contacts, camera, microphone or files. Tapping <strong>Privacy policy</strong> in Settings opens this page in your browser.</p>
+<h3 id="not">2.8 What the app does not do</h3>
+<p>FingerGame has no usage statistics and no crash reporting service, and it has no account you log in to. It requests no permission for location, contacts, camera, microphone or files. Tapping <strong>Privacy policy</strong> in Settings or in the scoreboards notice opens this page in your browser.</p>
 
 <h2 id="sdks">3. Services and SDKs that process data</h2>
 <p>These parts of the app handle data. The name in brackets is the software package in the app.</p>
@@ -59,46 +73,55 @@
 <table>
   <thead><tr><th>Service (package)</th><th>Data</th><th>Purpose</th></tr></thead>
   <tbody>
+    <tr><td>Firebase core and Installations (<code>firebase_core</code>)</td><td>Firebase installation id and token, app and project id</td><td>Connects the app to our Firebase project</td></tr>
+    <tr><td>Firebase Authentication (<code>firebase_auth</code>)</td><td>Anonymous user id, its creation and last sign-in time</td><td>Online scoreboards: one id per install, no login</td></tr>
+    <tr><td>Cloud Firestore (<code>cloud_firestore</code>)</td><td>Player name, points, time survived, date, run id, user id; a cached copy of the boards on the phone</td><td>Storing and showing the scoreboards</td></tr>
+    <tr><td>Cloud Functions (<code>cloud_functions</code>)</td><td>Run tickets, scores and name changes with the user id; request counts per minute</td><td>Checking every score on the server, rate limits, Delete my data</td></tr>
+    <tr><td>Firebase App Check with Google Play Integrity (<code>firebase_app_check</code>)</td><td>App Check token; device and app integrity information checked by Google Play</td><td>Only the genuine app can post scores</td></tr>
+    <tr><td>Firebase Remote Config (<code>firebase_remote_config</code>)</td><td>Installation id and token, app id and version, language, country</td><td>Game settings and switches</td></tr>
     <tr><td>Google AdMob and User Messaging Platform (<code>google_mobile_ads</code>)</td><td>Advertising id, IP address and approximate location, device and app information, ad interactions, consent choice</td><td>Optional rewarded ad and the consent form</td></tr>
     <tr><td>Google Play Billing (<code>in_app_purchase</code>, <code>in_app_purchase_android</code>)</td><td>Purchase status, product id, purchase token; the library's own technical diagnostics to Google</td><td>Remove-ads purchase and restore</td></tr>
-    <tr><td>On-device storage (<code>shared_preferences</code>, <code>shared_preferences_android</code>)</td><td>Settings, player name, records, progress; reads the ad consent choice that Google's consent form stored</td><td>Remembering your game on this phone only</td></tr>
+    <tr><td>On-device storage (<code>shared_preferences</code>, <code>shared_preferences_android</code>)</td><td>Settings, player name, records, progress; reads the ad consent choice that Google's consent form stored</td><td>Remembering your game on this phone</td></tr>
   </tbody>
 </table>
 </div>
-<p>The app also contains software packages for features that a later version may offer (online leaderboards, usage statistics and crash reports): <code>firebase_core</code>, <code>firebase_analytics</code>, <code>firebase_crashlytics</code>, <code>firebase_remote_config</code>, <code>firebase_auth</code>, <code>cloud_firestore</code>, <code>cloud_functions</code> and <code>firebase_app_check</code> (with Google Play Integrity). In this version they are switched off and never started: the app has no project or address for them, and no data reaches them. Before any of them is used, this policy will be updated and the app will tell you (section 10).</p>
-<p>AdMob, the User Messaging Platform and Google Play are provided by Google (Google Ireland Limited in the EEA; Google LLC elsewhere), which acts as an independent controller. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from apps that use its services</a>. The other packages in the app (game engine, audio, fonts, translations and the link opener) do not collect data.</p>
+<p>The app also contains <code>firebase_analytics</code> and <code>firebase_crashlytics</code>, for usage statistics and crash reports that a later version may offer. In this version both are switched off and never collect or send anything. Before either is used, this policy will be updated and the app will tell you (section 10).</p>
+<p>Firebase is provided by Google (Google Ireland Limited in the EEA; Google LLC elsewhere), which processes the scoreboard data <strong>on our behalf</strong> as our processor, under the Firebase data processing terms. Our Firebase project stores it in the <strong>United States</strong>. AdMob, the User Messaging Platform and Google Play are also provided by Google, which acts as an independent controller for them. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from apps that use its services</a>. The other packages in the app (game engine, audio, fonts and the link opener) do not collect data.</p>
 
 <h2 id="sharing">4. Who can see your data</h2>
 <ul>
-  <li><strong>Other players</strong> see nothing of yours: there are no online leaderboards, and your player name and scores never leave your phone.</li>
+  <li><strong>Other players</strong> see your player name, your best points and time on each scoreboard, and your place there. They never see your id or anything else about you.</li>
   <li><strong>Google</strong> processes data as described above. Google may process it on servers outside the EEA, including the United States, under the EU–US Data Privacy Framework and the European Commission's standard contractual clauses.</li>
-  <li><strong>We</strong> see only the emails you send us and the anonymous crash statistics Google Play shows us.</li>
+  <li><strong>We</strong> see the scoreboard data on our server, the emails you send us and the anonymous crash statistics Google Play shows us. Our server's own logs carry only a shortened one-way code of your id, never the id itself or your player name.</li>
   <li>We do not sell your data and do not share it with anyone else, unless the law requires it.</li>
 </ul>
 
 <h2 id="retention">5. How long it is kept</h2>
 <ul>
-  <li><strong>On your phone:</strong> until you use Delete my data or uninstall the app.</li>
+  <li><strong>Daily scoreboards</strong> are deleted 2 days after the day ends, <strong>weekly</strong> ones 2 weeks after the week ends and <strong>Daily Challenge</strong> boards after 7 days.</li>
+  <li><strong>The all-time scoreboard, your player name, your anonymous id and your used run records</strong> are kept until you use <strong>Settings → Delete my data</strong> or ask us to delete them. Run tickets that were never used are deleted after about 10 minutes.</li>
+  <li><strong>Technical request logs</strong> that Google keeps for our project (which may include your IP address) are deleted after 30 days.</li>
+  <li><strong>On your phone:</strong> until you use Delete my data or uninstall the app. Uninstalling does <strong>not</strong> delete your data on our server: use Delete my data first, or write to us (section 6).</li>
   <li><strong>Emails to us:</strong> as long as we need them to answer you and deal with your request, then deleted.</li>
   <li><strong>AdMob</strong> and <strong>Google Play</strong> keep data according to Google's own policies.</li>
 </ul>
 
 <h2 id="delete">6. Deleting your data</h2>
-<p>In the app, open <strong>Settings → Delete my data</strong> and confirm. It works offline and takes effect at once. On your phone it wipes your player name and install id, your records, your progress (levels, missions, achievements, streaks, cosmetics) and the remove-ads flag. Your settings are kept. Your purchase stays with your Google account and can be restored with <strong>Settings → Restore purchases</strong>.</p>
-<p>We hold nothing about you on a server, so there is nothing else for us to delete. To delete an email you sent us, write to us. See <a href="../delete-data/index.html">Delete your FingerGame data</a> for the details.</p>
+<p>In the app, open <strong>Settings → Delete my data</strong> and confirm. Once the online scoreboards are on, it needs an internet connection: the app asks our server to delete every row of yours on every scoreboard, your run records, your player record, your request counters and your anonymous id; then it wipes your player name and install id, your records, your progress (levels, missions, achievements, streaks, cosmetics) and the remove-ads flag on the phone. If the server cannot be reached, nothing is deleted and you can try again. Your settings are kept. Your purchase stays with your Google account and can be restored with <strong>Settings → Restore purchases</strong>.</p>
+<p>If you no longer have the app, write to us with your player name and roughly when you last played; we will find and delete those scoreboard rows. To delete an email you sent us, write to us. See <a href="../delete-data/index.html">Delete your FingerGame data</a> for the details.</p>
 
 <h2 id="rights">7. Your rights</h2>
-<p>Under the GDPR and similar laws you have the right to access your data, to have it corrected or deleted, to restrict or object to its processing, to data portability and to withdraw consent at any time (for ads, in <strong>Settings → Privacy options</strong>). We hold no account, name or player id for you; your game data is on your phone and under your control. If you have a question or request, write to <a href="mailto:support@grasp.si">support@grasp.si</a>. We answer within one month.</p>
+<p>Under the GDPR and similar laws you have the right to access your data, to have it corrected or deleted, to restrict or object to its processing, to data portability and to withdraw consent at any time (for ads, in <strong>Settings → Privacy options</strong>). You can change your player name on the menu and delete everything with <strong>Settings → Delete my data</strong>. We hold no account, email or real name for you, only the anonymous id and what section 2.1 lists; to exercise a right we cannot answer through the app, write to <a href="mailto:support@grasp.si">support@grasp.si</a> with your player name. We answer within one month.</p>
 <p>You also have the right to lodge a complaint with a data protection authority, for example the one where you live. In Slovenia this is the Information Commissioner (Informacijski pooblaščenec, <a href="https://www.ip-rs.si/">www.ip-rs.si</a>).</p>
 
 <h2 id="children">8. Children</h2>
-<p>FingerGame is meant for players aged 13 and over and is not directed at children. We do not knowingly collect data from children under 13. If you believe a child's data has reached us, contact us and we will help. Ads are limited to G-rated content for everyone.</p>
+<p>FingerGame is meant for players aged 13 and over and is not directed at children. We do not knowingly collect data from children under 13. If you believe a child's data has reached us, contact us and we will delete it. Ads are limited to G-rated content for everyone.</p>
 
 <h2 id="security">9. Security</h2>
-<p>All traffic between the app and Google's services (AdMob, Google Play) is encrypted (HTTPS). The app has no server of its own and stores no player data anywhere but on your phone.</p>
+<p>All traffic between the app and Google's services (Firebase, AdMob, Google Play) is encrypted (HTTPS). The app can only read the scoreboards and its own player record: every write goes through our server code, which checks each score and each name. Access to the Firebase project is limited to us.</p>
 
 <h2 id="changes">10. Changes to this policy</h2>
-<p>If we change this policy we will update the effective date at the top of this page. For important changes (for example if online leaderboards, usage statistics or crash reports are added) we will tell you in the app before anything new is collected.</p>
+<p>If we change this policy we will update the effective date at the top of this page. For important changes (for example if usage statistics or crash reports are added) we will tell you in the app before anything new is collected.</p>
 
 <footer>
   <nav class="pages"><a href="../index.html">FingerGame</a> <a href="../delete-data/index.html">Delete your data</a></nav>
